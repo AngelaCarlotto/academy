@@ -109,3 +109,48 @@ h3, h4, h5 { font-weight: 600; }
   .container { padding-left: 1rem; padding-right: 1rem; }
   .table-responsive { padding: 0.25rem 0.5rem; }
 }
+
+/* ===== allineamento tabelle e pulsanti ===== */
+
+/* celle e intestazioni: centrate in verticale; tutto centrato tranne la prima colonna */
+.table > :not(caption) > * > * {
+  vertical-align: middle;
+  text-align: center;
+}
+.table > :not(caption) > * > *:first-child {
+  text-align: left;
+}
+/* le classi text-end di Bootstrap (colonne numeri e azioni) vengono centrate */
+.table th.text-end,
+.table td.text-end {
+  text-align: center !important;
+}
+
+/* colonna delle azioni: pulsanti tutti uguali e ben distanziati */
+.table td.text-nowrap .btn {
+  min-width: 96px;
+  margin: 2px 3px !important;
+}
+.table .btn-sm {
+  padding: 0.3rem 0.7rem;
+}
+
+/* barra del titolo con pulsante: titolo a sinistra, pulsante allineato in basso al titolo */
+.d-flex.justify-content-between.align-items-center > .btn {
+  white-space: nowrap;
+}
+
+/* filtri: i pulsanti hanno la stessa altezza dei campi */
+form.row .btn.w-100 {
+  height: calc(2.375rem + 2px);
+}
+
+/* barra di completamento nelle statistiche */
+.table .progress {
+  min-width: 120px;
+}
+
+/* intestazioni su una riga sola */
+.table thead th {
+  white-space: nowrap;
+}
