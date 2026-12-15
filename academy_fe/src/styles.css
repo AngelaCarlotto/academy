@@ -1,1 +1,111 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===== Academy aziendale: stile globale (sovrascrive Bootstrap) ===== */
+
+:root {
+  --academy-primary: #3b4cca;
+  --academy-primary-dark: #2a37a0;
+  --academy-accent: #00a896;
+  --academy-bg: #f4f6fb;
+  --academy-text: #1f2a44;
+  --academy-radius: 12px;
+  --academy-shadow: 0 2px 10px rgba(31, 42, 68, 0.08);
+
+  /* colori di Bootstrap */
+  --bs-primary: var(--academy-primary);
+  --bs-primary-rgb: 59, 76, 202;
+  --bs-link-color: var(--academy-primary);
+  --bs-link-hover-color: var(--academy-primary-dark);
+  --bs-body-color: var(--academy-text);
+  --bs-body-font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  background: var(--academy-bg);
+  color: var(--academy-text);
+}
+
+h3, h4, h5 { font-weight: 600; }
+
+/* ----- barra di navigazione ----- */
+.navbar.bg-primary {
+  background: linear-gradient(90deg, var(--academy-primary-dark), var(--academy-primary)) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.navbar-brand { font-weight: 700; letter-spacing: 2px; }
+.navbar .nav-link { border-radius: 8px; padding: 0.4rem 0.8rem; margin: 0 2px; transition: background 0.15s; }
+.navbar .nav-link:hover { background: rgba(255, 255, 255, 0.15); }
+.navbar .nav-link.active { background: rgba(255, 255, 255, 0.25); font-weight: 600; }
+
+/* ----- schede (card) ----- */
+.card {
+  border: none;
+  border-radius: var(--academy-radius);
+  box-shadow: var(--academy-shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.row > .col > .card.h-100:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(31, 42, 68, 0.14);
+}
+.card-header {
+  background: transparent;
+  font-weight: 600;
+  border-bottom: 1px solid #e6e9f2;
+  border-radius: var(--academy-radius) var(--academy-radius) 0 0 !important;
+}
+.card-title { color: var(--academy-primary); }
+
+/* ----- pulsanti ----- */
+.btn { border-radius: 8px; font-weight: 500; }
+.btn-primary { background-color: var(--academy-primary); border-color: var(--academy-primary); }
+.btn-primary:hover, .btn-primary:focus { background-color: var(--academy-primary-dark); border-color: var(--academy-primary-dark); }
+.btn-outline-primary { color: var(--academy-primary); border-color: var(--academy-primary); }
+.btn-outline-primary:hover { background-color: var(--academy-primary); border-color: var(--academy-primary); }
+
+/* ----- form ----- */
+.form-control, .form-select { border-radius: 8px; border-color: #d5d9e6; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--academy-primary);
+  box-shadow: 0 0 0 0.2rem rgba(59, 76, 202, 0.18);
+}
+.form-label { font-weight: 500; font-size: 0.9rem; }
+
+/* ----- pagine di accesso e registrazione: riquadro bianco ----- */
+.container .border.rounded.p-4 {
+  background: #fff;
+  border: none !important;
+  border-radius: var(--academy-radius) !important;
+  box-shadow: var(--academy-shadow);
+}
+
+/* ----- tabelle ----- */
+.table-responsive {
+  background: #fff;
+  border-radius: var(--academy-radius);
+  box-shadow: var(--academy-shadow);
+  padding: 0.5rem 1rem;
+}
+.table { --bs-table-bg: transparent; margin-bottom: 0; }
+.table thead th {
+  color: #5b6784;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid #e6e9f2;
+}
+.table tbody tr:hover { background: #f4f6fb; }
+.table tfoot td { border-top: 2px solid #e6e9f2; }
+
+/* ----- badge e avvisi ----- */
+.badge { border-radius: 999px; padding: 0.4em 0.75em; font-weight: 500; }
+.alert { border: none; border-radius: var(--academy-radius); box-shadow: var(--academy-shadow); }
+.list-group-item { border-color: #eef0f6; }
+.progress { border-radius: 999px; background: #e6e9f2; }
+
+/* ----- larghezza dei contenuti su schermi grandi ----- */
+.container { max-width: 1140px; }
+
+/* ----- telefono ----- */
+@media (max-width: 576px) {
+  .container { padding-left: 1rem; padding-right: 1rem; }
+  .table-responsive { padding: 0.25rem 0.5rem; }
+}
