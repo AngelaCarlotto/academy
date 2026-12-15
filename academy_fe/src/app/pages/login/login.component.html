@@ -1,0 +1,28 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-6 col-lg-4 border rounded p-4">
+      <h3 class="mb-4 text-center">Accedi all'Academy</h3>
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" formControlName="email"
+                 [class.is-invalid]="loginForm.controls.email.touched && loginForm.controls.email.invalid">
+          <div class="invalid-feedback">Inserisci un'email valida</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-control" formControlName="password"
+                 [class.is-invalid]="loginForm.controls.password.touched && loginForm.controls.password.invalid">
+          <div class="invalid-feedback">La password è obbligatoria</div>
+        </div>
+        <div class="text-danger mb-3" *ngIf="loginError">{{ loginError }}</div>
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary w-100" [disabled]="loading">Accedi</button>
+        </div>
+        <div class="text-center mt-3">
+          <a routerLink="/register">Non hai un account? Registrati</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

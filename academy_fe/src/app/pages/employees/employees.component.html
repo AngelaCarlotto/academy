@@ -1,0 +1,31 @@
+<div class="container mt-4">
+  <h3 class="mb-3">Dipendenti</h3>
+
+  <div class="row mb-3">
+    <div class="col-12 col-md-4">
+      <input class="form-control" [formControl]="search" placeholder="Cerca per nome o email">
+    </div>
+  </div>
+
+  <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+  <div class="text-muted" *ngIf="loading">Caricamento...</div>
+  <div class="alert alert-info" *ngIf="!loading && !error && filtered.length === 0">Nessun dipendente trovato.</div>
+
+  <div class="table-responsive" *ngIf="filtered.length > 0">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr><th>Nome</th><th>Email</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of filtered">
+          <td>{{ e.fullName }}</td>
+          <td>{{ e.email }}</td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-secondary me-1" routerLink="/assignments" [queryParams]="{ employee: e.id }">Assegnazioni</a>
+            <a class="btn btn-sm btn-primary" routerLink="/assignments/new" [queryParams]="{ employee: e.id }">Assegna corso</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

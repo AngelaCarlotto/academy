@@ -1,0 +1,77 @@
+<div class="container mt-4">
+  <h3 class="mb-3">Statistiche e riepilogo</h3>
+
+  <form [formGroup]="filterForm" class="row g-3 align-items-end mb-3">
+    <div class="col-6 col-md-2">
+      <label class="form-label">Dal mese</label>
+      <input type="month" class="form-control" formControlName="da">
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label">Al mese</label>
+      <input type="month" class="form-control" formControlName="a">
+    </div>
+    <div class="col-12 col-md-2">
+      <label class="form-label">Categoria</label>
+      <select class="form-select" formControlName="categoria">
+        <option value="">Tutte</option>
+        <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+    <div class="col-12 col-md-4">
+      <label class="form-label">Dipendente</label>
+      <select class="form-select" formControlName="dipendente">
+        <option value="">Tutti</option>
+        <option *ngFor="let e of employees" [value]="e.id">{{ e.fullName }}</option>
+      </select>
+    </div>
+    <div class="col-12 col-md-2">
+      <button type="button" class="btn btn-outline-secondary w-100" (click)="resetFilters()">Azzera filtri</button>
+    </div>
+  </form>
+
+  <p class="text-muted small">
+    Le assegnazioni sono raggruppate per mese di assegnazione e categoria del corso; quelle annullate non sono conteggiate. Per un solo mese indica lo stesso mese in "Dal" e "Al".
+  </p>
+
+  <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+  <div class="text-muted" *ngIf="loading">Caricamento...</div>
+  <div class="alert alert-info" *ngIf="!loading && !error && rows.length === 0">Nessun dato per i filtri selezionati.</div>
+
+  <div class="table-responsive" *ngIf="rows.length > 0">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Mese</th>
+          <th>Categoria</th>
+          <th class="text-end">Assegnati</th>
+          <th class="text-end">Completati</th>
+          <th style="min-width: 200px">Completamento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of rows">
+          <td>{{ r.mese }}</td>
+          <td>{{ r.categoria }}</td>
+          <td class="text-end">{{ r.numeroAssegnazioni }}</td>
+          <td class="text-end">{{ r.numeroCompletamenti }}</td>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <div class="progress flex-grow-1" style="height: 10px">
+                <div class="progress-bar bg-success" role="progressbar" [style.width.%]="r.percentualeCompletamento"></div>
+              </div>
+              <span class="text-nowrap">{{ r.percentualeCompletamento }}%</span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr class="fw-bold">
+          <td colspan="2">Totale</td>
+          <td class="text-end">{{ totalAssigned }}</td>
+          <td class="text-end">{{ totalCompleted }}</td>
+          <td>{{ totalPercent }}%</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

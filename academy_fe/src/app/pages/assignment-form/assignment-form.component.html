@@ -1,0 +1,50 @@
+<div class="container mt-4" style="max-width: 640px">
+  <a routerLink="/assignments" class="d-inline-block mb-3">&larr; Torna alle assegnazioni</a>
+  <h3 class="mb-3">{{ id ? 'Modifica assegnazione' : 'Nuova assegnazione' }}</h3>
+
+  <div class="text-muted" *ngIf="loading">Caricamento...</div>
+
+  <form [formGroup]="form" (ngSubmit)="save()" *ngIf="!loading">
+    <div class="mb-3">
+      <label class="form-label">Dipendente *</label>
+      <select class="form-select" formControlName="employee"
+              [class.is-invalid]="form.controls.employee.touched && form.controls.employee.invalid">
+        <option value="">Seleziona un dipendente</option>
+        <option *ngFor="let e of employees" [value]="e.id">{{ e.fullName }} ({{ e.email }})</option>
+      </select>
+      <div class="invalid-feedback">Seleziona un dipendente</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Corso *</label>
+      <select class="form-select" formControlName="course"
+              [class.is-invalid]="form.controls.course.touched && form.controls.course.invalid">
+        <option value="">Seleziona un corso</option>
+        <option *ngFor="let c of selectableCourses" [value]="c.id">{{ c.title }} - {{ c.category }} ({{ c.durationHours }} h)</option>
+      </select>
+      <div class="invalid-feedback">Seleziona un corso</div>
+      <div class="form-text">Sono elencati solo i corsi attivi.</div>
+    </div>
+
+    <div class="row">
+      <div class="col-6 mb-3">
+        <label class="form-label">Data di assegnazione *</label>
+        <input type="date" class="form-control" formControlName="assignedAt"
+               [class.is-invalid]="form.controls.assignedAt.touched && form.controls.assignedAt.invalid">
+      </div>
+      <div class="col-6 mb-3">
+        <label class="form-label">Scadenza *</label>
+        <input type="date" class="form-control" formControlName="dueDate"
+               [class.is-invalid]="(form.controls.dueDate.touched && form.controls.dueDate.invalid) || (form.touched && form.errors?.['dateRange'])">
+        <div class="invalid-feedback">Inserisci la data di scadenza</div>
+      </div>
+    </div>
+    <div class="text-danger mb-3" *ngIf="form.touched && form.errors?.['dateRange']">
+      La scadenza non può essere precedente alla data di assegnazione.
+    </div>
+
+    <div class="text-danger mb-3" *ngIf="error">{{ error }}</div>
+    <button type="submit" class="btn btn-primary" [disabled]="saving">{{ id ? 'Salva modifiche' : 'Assegna corso' }}</button>
+    <a routerLink="/assignments" class="btn btn-outline-secondary ms-2">Annulla</a>
+  </form>
+</div>

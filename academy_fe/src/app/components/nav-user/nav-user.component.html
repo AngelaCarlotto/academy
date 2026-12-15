@@ -1,0 +1,11 @@
+<li class="nav-item" ngbDropdown display="dynamic" placement="bottom-end">
+  <a class="nav-link" tabindex="0" ngbDropdownToggle role="button">
+    {{ user?.fullName }}
+    <span class="badge bg-light text-primary ms-1">
+      {{ user?.role === 'academy_manager' ? 'Referente Academy' : 'Dipendente' }}
+    </span>
+  </a>
+  <div ngbDropdownMenu class="dropdown-menu">
+    <button ngbDropdownItem (click)="logout()">Logout</button>
+  </div>
+</li>

@@ -1,0 +1,84 @@
+<div class="container mt-4" *ngIf="user$ | async as user">
+  <h3>Benvenuto, {{ user.firstName }}</h3>
+
+  <!-- ====== dipendente ====== -->
+  <ng-container *ngIf="user.role === 'employee'">
+    <div class="row row-cols-1 row-cols-md-3 g-3 mt-2">
+      <div class="col">
+        <div class="card h-100"><div class="card-body">
+          <h5 class="card-title">I miei corsi</h5>
+          <p class="card-text">Corsi assegnati, dettaglio e completamento.</p>
+          <a routerLink="/my-courses" class="btn btn-primary">Apri</a>
+        </div></div>
+      </div>
+    </div>
+
+    <ng-container *ngIf="deadlines$ | async as d">
+      <h5 class="mt-4">Le mie scadenze formative</h5>
+      <p class="text-muted">Da completare: <strong>{{ d.open }}</strong> &middot; Completati: <strong>{{ d.completed }}</strong></p>
+
+      <div class="alert alert-danger" *ngIf="d.overdue.length > 0">
+        <strong>Corsi scaduti da completare ({{ d.overdue.length }})</strong>
+        <ul class="mb-0 mt-2">
+          <li *ngFor="let a of d.overdue">
+            <a [routerLink]="['/my-courses', a.id]">{{ a.course.title }}</a>
+            - {{ daysLabel(a.dueDate) }} ({{ a.dueDate | date:'dd/MM/yyyy' }})
+          </li>
+        </ul>
+      </div>
+
+      <div class="card" *ngIf="d.upcoming.length > 0">
+        <div class="card-header">Prossime scadenze</div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let a of d.upcoming">
+            <span>
+              <a [routerLink]="['/my-courses', a.id]">{{ a.course.title }}</a>
+              <span class="text-muted small ms-2">{{ a.course.category }}</span>
+            </span>
+            <span class="text-nowrap">
+              {{ a.dueDate | date:'dd/MM/yyyy' }}
+              <span class="badge ms-1" [class.bg-warning]="daysLeft(a.dueDate) <= 7" [class.text-dark]="daysLeft(a.dueDate) <= 7"
+                    [class.bg-secondary]="daysLeft(a.dueDate) > 7">{{ daysLabel(a.dueDate) }}</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="alert alert-success mt-3" *ngIf="d.overdue.length === 0 && d.upcoming.length === 0">
+        Nessuna scadenza in sospeso.
+      </div>
+    </ng-container>
+  </ng-container>
+
+  <!-- ====== referente Academy ====== -->
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 mt-2" *ngIf="user.role === 'academy_manager'">
+    <div class="col">
+      <div class="card h-100"><div class="card-body">
+        <h5 class="card-title">Catalogo corsi</h5>
+        <p class="card-text">Crea, modifica e disattiva i corsi.</p>
+        <a routerLink="/courses" class="btn btn-primary">Apri</a>
+      </div></div>
+    </div>
+    <div class="col">
+      <div class="card h-100"><div class="card-body">
+        <h5 class="card-title">Dipendenti</h5>
+        <p class="card-text">Elenco dei dipendenti e assegnazione dei corsi.</p>
+        <a routerLink="/employees" class="btn btn-primary">Apri</a>
+      </div></div>
+    </div>
+    <div class="col">
+      <div class="card h-100"><div class="card-body">
+        <h5 class="card-title">Assegnazioni</h5>
+        <p class="card-text">Tutte le assegnazioni, con filtri; modifica e annullamento.</p>
+        <a routerLink="/assignments" class="btn btn-primary">Apri</a>
+      </div></div>
+    </div>
+    <div class="col">
+      <div class="card h-100"><div class="card-body">
+        <h5 class="card-title">Statistiche</h5>
+        <p class="card-text">Assegnati e completati per mese e categoria.</p>
+        <a routerLink="/stats" class="btn btn-primary">Apri</a>
+      </div></div>
+    </div>
+  </div>
+</div>

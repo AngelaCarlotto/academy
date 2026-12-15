@@ -1,0 +1,50 @@
+<div class="container mt-4" style="max-width: 640px">
+  <a routerLink="/courses" class="d-inline-block mb-3">&larr; Torna al catalogo</a>
+  <h3 class="mb-3">{{ id ? 'Modifica corso' : 'Nuovo corso' }}</h3>
+
+  <div class="text-muted" *ngIf="loading">Caricamento...</div>
+
+  <form [formGroup]="form" (ngSubmit)="save()" *ngIf="!loading">
+    <div class="mb-3">
+      <label class="form-label">Titolo *</label>
+      <input class="form-control" formControlName="title"
+             [class.is-invalid]="form.controls.title.touched && form.controls.title.invalid">
+      <div class="invalid-feedback">Il titolo è obbligatorio</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Categoria *</label>
+      <input class="form-control" formControlName="category" list="categories-list"
+             [class.is-invalid]="form.controls.category.touched && form.controls.category.invalid">
+      <datalist id="categories-list">
+        <option *ngFor="let c of categories" [value]="c"></option>
+      </datalist>
+      <div class="invalid-feedback">La categoria è obbligatoria</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Descrizione</label>
+      <textarea class="form-control" rows="3" formControlName="description"></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Durata prevista (ore) *</label>
+      <input type="number" step="0.5" class="form-control" formControlName="durationHours"
+             [class.is-invalid]="form.controls.durationHours.touched && form.controls.durationHours.invalid">
+      <div class="invalid-feedback">Inserisci una durata maggiore di zero</div>
+    </div>
+
+    <div class="form-check mb-2">
+      <input type="checkbox" class="form-check-input" id="mandatory" formControlName="mandatory">
+      <label class="form-check-label" for="mandatory">Corso obbligatorio</label>
+    </div>
+    <div class="form-check mb-3">
+      <input type="checkbox" class="form-check-input" id="active" formControlName="active">
+      <label class="form-check-label" for="active">Attivo (assegnabile ai dipendenti)</label>
+    </div>
+
+    <div class="text-danger mb-3" *ngIf="error">{{ error }}</div>
+    <button type="submit" class="btn btn-primary" [disabled]="saving">{{ id ? 'Salva modifiche' : 'Crea corso' }}</button>
+    <a routerLink="/courses" class="btn btn-outline-secondary ms-2">Annulla</a>
+  </form>
+</div>

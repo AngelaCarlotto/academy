@@ -1,0 +1,36 @@
+<div class="container mt-4" style="max-width: 720px">
+  <a routerLink="/my-courses" class="d-inline-block mb-3">&larr; Torna ai miei corsi</a>
+
+  <div class="text-muted" *ngIf="loading">Caricamento...</div>
+  <div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+  <div class="alert alert-success" *ngIf="success">{{ success }}</div>
+
+  <div class="card" *ngIf="assignment as a">
+    <div class="card-body">
+      <h4 class="card-title">
+        {{ a.course.title }}
+        <span class="badge ms-2" [ngClass]="statusBadges[a.status]">{{ statusLabels[a.status] }}</span>
+      </h4>
+      <p class="card-text text-muted" *ngIf="a.course.description">{{ a.course.description }}</p>
+
+      <dl class="row mb-0">
+        <dt class="col-sm-4">Categoria</dt>
+        <dd class="col-sm-8">{{ a.course.category }}</dd>
+        <dt class="col-sm-4">Durata prevista</dt>
+        <dd class="col-sm-8">{{ a.course.durationHours }} ore</dd>
+        <dt class="col-sm-4">Obbligatorio</dt>
+        <dd class="col-sm-8">{{ a.course.mandatory ? 'Sì' : 'No' }}</dd>
+        <dt class="col-sm-4">Data di assegnazione</dt>
+        <dd class="col-sm-8">{{ a.assignedAt | date:'dd/MM/yyyy' }}</dd>
+        <dt class="col-sm-4">Scadenza</dt>
+        <dd class="col-sm-8">{{ a.dueDate | date:'dd/MM/yyyy' }}</dd>
+        <dt class="col-sm-4">Data di completamento</dt>
+        <dd class="col-sm-8">{{ a.completedAt ? (a.completedAt | date:'dd/MM/yyyy HH:mm') : '-' }}</dd>
+      </dl>
+
+      <button class="btn btn-success mt-3" *ngIf="canComplete" [disabled]="completing" (click)="complete()">
+        Segna come completato
+      </button>
+    </div>
+  </div>
+</div>

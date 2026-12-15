@@ -1,0 +1,34 @@
+<nav class="navbar navbar-expand navbar-dark bg-primary mb-3">
+  <div class="container-fluid flex-wrap">
+    <a class="navbar-brand" routerLink="/dashboard">ACADEMY</a>
+
+    <!-- menu: mostra solo le sezioni compatibili con il ruolo -->
+    <ul class="navbar-nav me-auto flex-wrap" *ngIf="currentUser$ | async as user">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      </li>
+      <ng-container *ngIf="user.role === 'employee'">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/my-courses" routerLinkActive="active">I miei corsi</a>
+        </li>
+      </ng-container>
+      <ng-container *ngIf="user.role === 'academy_manager'">
+        <li class="nav-item"><a class="nav-link" routerLink="/courses" routerLinkActive="active">Catalogo corsi</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/employees" routerLinkActive="active">Dipendenti</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/assignments" routerLinkActive="active">Assegnazioni</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/stats" routerLinkActive="active">Statistiche</a></li>
+      </ng-container>
+    </ul>
+
+    <ul class="navbar-nav ms-auto">
+      <app-nav-user *ngIf="currentUser$ | async as user"
+                    [user]="user" (logout)="logout()"></app-nav-user>
+      <li class="nav-item" *ngIf="!(currentUser$ | async)">
+        <a class="nav-link" routerLink="/login">Login</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+<div class="container-fluid">
+  <router-outlet></router-outlet>
+</div>
